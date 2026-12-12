@@ -1,0 +1,2 @@
+.page-explore .explore-toolbar{max-width:980px}.page-explore .explore-toolbar .dm-field:first-child{flex:1.7}.page-explore .explore-toolbar .dm-field:nth-child(2),.page-explore .explore-toolbar .dm-field:nth-child(3){flex:1}.page-explore .dm-section-head{margin-bottom:18px}
+@media(max-width:560px){.page-explore .explore-toolbar .dm-field{flex:1 1 100%}}

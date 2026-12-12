@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#174f3b">
+  <meta name="description" content="Build a sample dining route around your start point, destination and food preferences.">
+  <title>Smart Route — DineMap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/smart-route.css">
+</head>
+<body class="page-smart-route">
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="index.html" aria-label="DineMap home"><span class="brand-mark">◉</span><span>DineMap</span></a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+      <div class="nav-links" id="navLinks">
+        <a href="explore.html">Explore</a><a href="nearby.html">Nearby</a><a href="far-nearby.html">Far Nearby</a><a href="explore-india.html">Explore India</a><a href="budget-finder.html">Budget Finder</a><a href="smart-route.html">Smart Route</a><a href="ai-assistant.html">AI Assistant</a>
+      </div>
+      <div class="nav-actions"><button class="btn btn-quiet" type="button" data-auth="signin">Sign In</button><button class="btn btn-primary btn-small" type="button" data-auth="signup">Get Started</button><button class="avatar" type="button" aria-label="Sign in" data-auth="signin">♙</button></div>
+    </nav>
+  </header>
+  <main class="dm-page-main">
+
+    <section class="dm-page-hero"><div class="container"><p class="dm-kicker">YOUR JOURNEY, WELL PLANNED</p><h1 class="dm-title">A smarter way<br><em>to find a table en route.</em></h1><p class="dm-lead">Choose where you’re going and what matters most. DineMap will arrange a sample set of dining stops.</p></div></section>
+    <section class="dm-section container route-layout"><form class="route-form" id="routeForm"><p class="dm-kicker">PLAN YOUR ROUTE</p><h2>Where are you headed?</h2><label class="dm-field"><span>Starting point</span><input id="routeStart" type="text" value="Park Street, Kolkata" required></label><label class="dm-field"><span>Destination</span><input id="routeEnd" type="text" value="New Town, Kolkata" required></label><label class="dm-field"><span>What should we prioritise?</span><select id="routePreference"><option value="balanced">Balanced mix</option><option value="budget">Budget friendly</option><option value="top-rated">Highest rated</option><option value="cafe">Cafés and light bites</option></select></label><label class="dm-field"><span>Maximum dining stops</span><select id="routeStops"><option value="2">2 stops</option><option value="3" selected>3 stops</option><option value="4">4 stops</option></select></label><button class="btn btn-primary" type="submit">Build my route <span>→</span></button><p class="route-note">This is a sample itinerary, not turn-by-turn navigation. No live traffic, road routing or venue availability is connected.</p></form><div class="route-output"><div class="route-output-head"><div><p class="dm-kicker">YOUR DINING ITINERARY</p><h2 id="routeTitle">Your route preview</h2></div><span class="route-status" id="routeStatus">Ready to plan</span></div><div class="route-timeline" id="routeTimeline"><div class="route-empty-state"><span>⌁</span><strong>Your food route starts here</strong><p>Enter your journey details and build a route to see suggested stops.</p></div></div><div class="route-footer" id="routeFooter" hidden><span id="routeCost"></span><button class="btn btn-secondary" type="button" id="routeReset">Reset route</button></div></div></section>
+    
+  </main>
+  <footer class="footer"><div class="container"><div class="footer-grid">
+    <div class="footer-brand"><a class="brand" href="index.html"><span class="brand-mark">◉</span><span>DineMap</span></a><p>Discover Food. Explore Places.</p><small>Your guide to memorable meals and<br> wonderful places to eat.</small></div>
+    <div><h4>Explore</h4><a href="explore.html">Discover restaurants</a><a href="nearby.html">Nearby restaurants</a><a href="far-nearby.html">Far nearby</a><a href="explore-india.html">Explore India</a></div>
+    <div><h4>Features</h4><a href="budget-finder.html">Budget Finder</a><a href="smart-route.html">Smart Route</a><a href="ai-assistant.html">AI Assistant</a><a href="index.html">Homepage</a></div>
+    <div><h4>Company</h4><a href="index.html">About DineMap</a><a href="mailto:hello@dinemap.example">Contact</a></div>
+  </div><div class="footer-bottom"><span>© 2026 DineMap. All rights reserved.</span><span>Made for food lovers <b>♥</b></span></div></div></footer>
+  <dialog class="detail-dialog" id="detailDialog"><button class="dialog-close" type="button" data-close aria-label="Close">×</button><div id="dialogContent"></div></dialog>
+  <dialog class="dm-auth-dialog" id="authDialog" aria-labelledby="dmAuthTitle">
+    <button class="dm-auth-close" type="button" data-auth-close aria-label="Close authentication dialog">&times;</button>
+    <div class="dm-auth-shell">
+      <aside class="dm-auth-aside" aria-label="DineMap account benefits">
+        <a class="dm-auth-brand" href="index.html" aria-label="DineMap home"><span class="dm-auth-brand-mark">◉</span><span>DineMap</span></a>
+        <div class="dm-auth-aside-copy">
+          <span class="dm-auth-eyebrow">DISCOVER · EXPLORE · EAT</span>
+          <h2>Good food.<br><em>Great journeys.</em></h2>
+          <p>Sign in to keep your favourite places close and make every meal memorable.</p>
+        </div>
+        <div class="dm-auth-orbit dm-auth-orbit-one" aria-hidden="true"></div>
+        <div class="dm-auth-orbit dm-auth-orbit-two" aria-hidden="true"></div>
+        <div class="dm-auth-aside-foot"><span class="dm-auth-status-dot"></span> Your next food discovery starts here</div>
+      </aside>
+
+      <section class="dm-auth-panel">
+        <div class="dm-auth-panel-heading">
+          <span class="dm-auth-kicker">DINEMAP ACCOUNT</span>
+          <h2 id="dmAuthTitle">Create your account</h2>
+          <p id="dmAuthSubtitle">Join DineMap and save the places you love.</p>
+        </div>
+
+        <button class="dm-auth-google" id="dmGoogleButton" type="button">
+          <span class="dm-auth-google-icon" aria-hidden="true">G</span>
+          <span>Continue with Google</span>
+        </button>
+        <div class="dm-auth-divider"><span>or continue with email</span></div>
+
+        <div class="dm-auth-message" id="dmAuthMessage" role="status" aria-live="polite" hidden></div>
+
+        <form class="dm-auth-form" id="dmRegisterForm" novalidate>
+          <label class="dm-auth-field" for="dmFullName"><span>Full name</span><input id="dmFullName" name="name" type="text" placeholder="Enter your full name" autocomplete="name" minlength="2" required></label>
+          <label class="dm-auth-field" for="dmRegisterEmail"><span>Email address</span><input id="dmRegisterEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email" required></label>
+          <div class="dm-auth-field"><label for="dmRegisterPassword">Password</label><div class="dm-auth-password"><input id="dmRegisterPassword" name="password" type="password" placeholder="At least 8 characters" autocomplete="new-password" minlength="8" required><button type="button" class="dm-auth-password-toggle" data-auth-password="dmRegisterPassword" aria-label="Show password">◉</button></div></div>
+          <div class="dm-auth-field"><label for="dmConfirmPassword">Confirm password</label><div class="dm-auth-password"><input id="dmConfirmPassword" name="confirmPassword" type="password" placeholder="Re-enter your password" autocomplete="new-password" required><button type="button" class="dm-auth-password-toggle" data-auth-password="dmConfirmPassword" aria-label="Show password">◉</button></div></div>
+          <button class="dm-auth-submit" type="submit"><span>Create Account</span><span aria-hidden="true">→</span></button>
+          <p class="dm-auth-terms">By continuing, you agree to our <a href="#privacy">Privacy Policy</a> and <a href="#terms">Terms of Service</a>.</p>
+          <p class="dm-auth-switch">Already have an account? <button type="button" data-auth-switch="signin">Sign in</button></p>
+        </form>
+
+        <form class="dm-auth-form" id="dmLoginForm" novalidate hidden>
+          <label class="dm-auth-field" for="dmLoginEmail"><span>Email address</span><input id="dmLoginEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email" required></label>
+          <div class="dm-auth-field"><label for="dmLoginPassword">Password</label><div class="dm-auth-password"><input id="dmLoginPassword" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required><button type="button" class="dm-auth-password-toggle" data-auth-password="dmLoginPassword" aria-label="Show password">◉</button></div></div>
+          <button class="dm-auth-forgot" type="button" data-auth-switch="recovery">Forgot password?</button>
+          <button class="dm-auth-submit" type="submit"><span>Sign In</span><span aria-hidden="true">→</span></button>
+          <p class="dm-auth-switch">New to DineMap? <button type="button" data-auth-switch="signup">Create an account</button></p>
+        </form>
+
+        <form class="dm-auth-form" id="dmRecoveryForm" novalidate hidden>
+          <p class="dm-auth-recovery-copy">Enter the email address linked to your account. We’ll show a confirmation here when the request is ready for a password-recovery service.</p>
+          <label class="dm-auth-field" for="dmRecoveryEmail"><span>Email address</span><input id="dmRecoveryEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email" required></label>
+          <button class="dm-auth-submit" type="submit"><span>Request Reset</span><span aria-hidden="true">→</span></button>
+          <p class="dm-auth-switch">Remembered your password? <button type="button" data-auth-switch="signin">Back to Sign In</button></p>
+        </form>
+
+        <p class="dm-auth-demo-note">Secure account access will be available when DineMap’s authentication service is connected.</p>
+      </section>
+    </div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/auth.js" defer></script>
+  <script src="../js/smart-route.js" defer></script>
+</body>
+</html>

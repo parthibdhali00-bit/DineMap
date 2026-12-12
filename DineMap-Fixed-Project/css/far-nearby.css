@@ -1,0 +1,2 @@
+.page-far-nearby .far-filter-panel{max-width:940px}.page-far-nearby .far-filter-panel .dm-field:first-child{flex:1.6}.page-far-nearby .far-filter-panel .dm-field{flex:1}.page-far-nearby .dm-destination-grid{align-items:stretch}.page-far-nearby .destination-card{display:flex;flex-direction:column}.page-far-nearby .destination-body{display:flex;flex-direction:column;align-items:flex-start;flex:1}.page-far-nearby .destination-body .dm-text-link{margin-top:auto;padding-top:12px}
+@media(max-width:560px){.page-far-nearby .far-filter-panel .dm-field{flex:1 1 100%}}

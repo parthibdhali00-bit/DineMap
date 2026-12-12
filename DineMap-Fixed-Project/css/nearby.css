@@ -1,0 +1,2 @@
+.page-nearby .nearby-search-panel{max-width:1000px}.page-nearby .nearby-search-panel .dm-field:first-child{flex:1.6}.page-nearby .nearby-search-panel .dm-field{flex:1}.page-nearby .nearby-status{margin:13px 0 0;color:#768277;font-size:10px;line-height:1.5}.page-nearby .dm-card .card-meta span{white-space:nowrap}
+@media(max-width:560px){.page-nearby .nearby-search-panel .dm-field{flex:1 1 100%}}
