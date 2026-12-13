@@ -1,1 +1,0 @@
-Place any self-hosted photography or map assets here. Current prototype uses Unsplash image URLs and an inline SVG map preview.

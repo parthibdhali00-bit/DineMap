@@ -4,15 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#174f3b">
-  <meta name="description" content="Look beyond your immediate neighbourhood and discover sample dining destinations for a weekend or city break.">
-  <title>Far Nearby — DineMap</title>
+  <meta name="description" content="Describe a cuisine and Indian location to search real OpenStreetMap food-place listings.">
+  <title>AI Assistant — DineMap</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="../css/far-nearby.css">
+  <link rel="stylesheet" href="../css/ai-assistant.css">
 </head>
-<body class="page-far-nearby">
+<body class="page-ai-assistant">
   <header class="site-header">
     <nav class="nav container" aria-label="Main navigation">
       <a class="brand" href="index.html" aria-label="DineMap home"><span class="brand-mark">◉</span><span>DineMap</span></a>
@@ -25,10 +25,8 @@
   </header>
   <main class="dm-page-main">
 
-    <section class="dm-page-hero"><div class="container"><p class="dm-kicker">GO A LITTLE FURTHER</p><h1 class="dm-title">Worth the journey.<br><em>Made for food explorers.</em></h1><p class="dm-lead">Explore destination dining ideas across eastern India and plan your next food-filled escape.</p>
-      <div class="far-filter-panel"><label class="dm-field"><span>Search destination or dish</span><input type="search" id="farSearch" placeholder="Darjeeling, seafood, sweets…"></label><label class="dm-field"><span>Destination</span><select id="farCity"><option value="all">All destinations</option><option>Kolkata</option><option>Darjeeling</option><option>Digha</option><option>Siliguri</option><option>Puri</option><option>Varanasi</option><option>Jaipur</option></select></label><label class="dm-field"><span>Experience</span><select id="farType"><option value="all">All experiences</option><option>Street Food</option><option>Local Classics</option><option>Café & Bakery</option><option>Seafood</option><option>Fine Dining</option></select></label></div>
-    </div></section>
-    <section class="dm-section container"><div class="dm-section-head"><div><p class="dm-kicker">DESTINATION DINING</p><h2>Take the scenic route to something delicious</h2></div><span class="dm-count" id="farCount">—</span></div><div class="dm-destination-grid" id="farResults"></div><div class="dm-empty" id="farEmpty" hidden><strong>No destinations match those filters</strong><p>Try another city or dining experience.</p></div><p class="dm-disclaimer">Destination ideas are illustrative editorial demo content. Confirm venues, opening hours and travel details independently before visiting.</p></section>
+    <section class="dm-page-hero"><div class="container"><p class="dm-kicker">A LITTLE HELP WITH WHAT TO EAT</p><h1 class="dm-title">Tell us what you’re<br><em>craving today.</em></h1><p class="dm-lead">Tell DineBot what you are looking for and include a city or neighbourhood to search mapped food places.</p></div></section>
+    <section class="dm-section container assistant-layout"><div class="assistant-intro"><div class="assistant-orb">✧</div><p class="dm-kicker">DINEBOT · OPENSTREETMAP SEARCH</p><h2>Let’s find something delicious.</h2><p>Try a prompt below, or tell DineBot a cuisine and location. It searches real OpenStreetMap food-place records using simple text rules.</p><div class="assistant-prompt-list"><button type="button" class="assistant-prompt" data-prompt="Find Bengali restaurants in Kolkata.">Bengali in Kolkata</button><button type="button" class="assistant-prompt" data-prompt="Find seafood restaurants near Park Street, Kolkata.">🐟 Seafood near Park Street</button><button type="button" class="assistant-prompt" data-prompt="Find cafes in Bengaluru.">☕ Cafés in Bengaluru</button><button type="button" class="assistant-prompt" data-prompt="Find Italian restaurants in Jaipur.">✦ Italian in Jaipur</button></div></div><div class="assistant-chat"><div class="chat-header"><span class="chat-avatar">✧</span><div><strong>DineBot</strong><small><i></i> OpenStreetMap discovery</small></div><button id="clearChat" type="button" class="chat-clear">Clear chat</button></div><div class="chat-messages" id="chatMessages" aria-live="polite"><div class="chat-message bot-message"><span class="message-avatar">✧</span><div class="message-bubble"><p>Hi! Tell me a cuisine and an Indian city or neighbourhood, such as “Find Bengali restaurants in Kolkata.” I will search mapped food places and show only details available from the source.</p></div></div></div><form class="chat-form" id="chatForm"><label class="sr-only" for="chatInput">Your food question</label><input id="chatInput" type="text" placeholder="Ask for a cuisine, city or neighbourhood…" autocomplete="off" required><button type="submit" aria-label="Send message">↑</button></form><p class="chat-disclaimer">Discovery assistant: this uses rule-based prompt matching and live OpenStreetMap queries, not a generative AI model. Menu prices and ratings are not supplied by this source.</p></div></section>
     
   </main>
   <footer class="footer"><div class="container"><div class="footer-grid">
@@ -98,8 +96,10 @@
     </div>
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../js/dinemap-config.js" defer></script>
+  <script src="../js/dinemap-api.js" defer></script>
   <script src="../js/main.js" defer></script>
   <script src="../js/auth.js" defer></script>
-  <script src="../js/far-nearby.js" defer></script>
+  <script src="../js/ai-assistant.js" defer></script>
 </body>
 </html>

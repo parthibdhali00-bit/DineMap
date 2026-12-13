@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 </head>
 <body>
   <header class="site-header">
@@ -39,7 +40,7 @@
       <div class="hero-content container">
         <p class="eyebrow">DISCOVER <i>•</i> EXPLORE <i>•</i> EAT</p>
         <h1>Discover Food.<br>Explore Places.</h1>
-        <p class="hero-copy">Find restaurants around you, discover your favourite dishes,<br class="desktop-break"> explore cuisines, and find the perfect place to eat.</p>
+        <p class="hero-copy">Find mapped restaurants and cafés around you,<br class="desktop-break"> explore local cuisines, and plan your next meal.</p>
         <form class="search-panel" id="searchForm">
           <label class="search-field">
             <span class="field-icon">⌕</span>
@@ -73,13 +74,13 @@
       </div>
 
       <div class="section-heading">
-        <h2>Curated Dining Near You</h2>
-        <p>Discover restaurants, explore their menus, and find the food you love.</p>
+        <h2>Food places near your search</h2>
+        <p>Discover real mapped restaurants, cafés and food establishments.</p>
       </div>
-      <div class="results-meta"><span id="resultsCount">6 handpicked places</span><button id="clearSearch" class="text-button">Clear filters</button></div>
+      <div class="results-meta"><span id="resultsCount">Search for live places</span><button id="clearSearch" class="text-button">Clear filters</button></div>
       <div class="restaurant-grid" id="restaurantGrid"></div>
       <div class="empty-state" id="emptyState" hidden>
-        <span>⌕</span><h3>No matching restaurants yet</h3><p>Try another dish, cuisine, or location.</p><button class="btn btn-primary" id="resetResults">Show all restaurants</button>
+        <span>⌕</span><h3>Start exploring live food places</h3><p>Enter a city or area above, or use your current location to search OpenStreetMap.</p><button class="btn btn-primary" id="resetResults">Clear search</button>
       </div>
     </section>
 
@@ -87,38 +88,19 @@
       <div class="container">
         <div class="section-heading">
           <h2>Explore Your City Visually</h2>
-          <p>Find restaurants around you with our interactive dining map.</p>
+          <p>Explore real restaurant and café locations returned for your search.</p>
         </div>
         <div class="map-layout">
-          <div class="map-preview" aria-label="Illustrative restaurant map">
-            <div class="map-canvas" id="mapCanvas">
-              <svg class="map-art" viewBox="0 0 620 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                <rect width="620" height="360" fill="#edf1e8"/>
-                <path d="M-20 54 C90 20 130 110 220 72 S380 22 650 80" fill="none" stroke="#fff" stroke-width="24"/>
-                <path d="M-20 54 C90 20 130 110 220 72 S380 22 650 80" fill="none" stroke="#d9ded5" stroke-width="2"/>
-                <path d="M40 380 C90 260 180 260 240 180 S380 140 650 -20" fill="none" stroke="#fff" stroke-width="28"/>
-                <path d="M40 380 C90 260 180 260 240 180 S380 140 650 -20" fill="none" stroke="#d9ded5" stroke-width="2"/>
-                <path d="M-20 270 L650 190 M100 -20 L190 390 M420 -20 L350 390" stroke="#fff" stroke-width="13" fill="none"/>
-                <path d="M-20 270 L650 190 M100 -20 L190 390 M420 -20 L350 390" stroke="#d9ded5" stroke-width="1.5" fill="none"/>
-                <path d="M0 0 L70 0 L100 90 L35 130 Z M500 250 L620 230 L620 360 L470 360 Z" fill="#dce9d8"/>
-                <g fill="#e2e8db"><rect x="255" y="18" width="70" height="45" rx="8"/><rect x="350" y="105" width="90" height="55" rx="8"/><rect x="35" y="175" width="95" height="45" rx="8"/><rect x="465" y="35" width="90" height="55" rx="8"/><rect x="245" y="275" width="95" height="50" rx="8"/></g>
-                <g fill="#d3e1d0"><circle cx="160" cy="120" r="25"/><circle cx="470" cy="190" r="35"/><circle cx="210" cy="310" r="22"/></g>
-              </svg>
-              <div class="map-label label-one">PARK STREET</div><div class="map-label label-two">CAMAC ST</div>
-              <div class="map-popup" id="mapPopup">
-                <img id="popupImage" src="" alt="">
-                <div><strong id="popupName">The Spice Pavilion</strong><small id="popupInfo">★ 4.8 · Biryani available</small></div>
-              </div>
-              <div class="map-controls"><button id="zoomIn" aria-label="Zoom in">+</button><button id="zoomOut" aria-label="Zoom out">−</button></div>
-            </div>
-            <div class="map-legend"><span><i></i> DineMap restaurant locations</span><span>Demo map · Kolkata</span></div>
+          <div class="map-preview" aria-label="Interactive restaurant map">
+            <div class="map-canvas" id="mapCanvas" role="application" aria-label="Interactive map of restaurant search results"></div>
+            <div class="map-legend"><span><i></i> Live OpenStreetMap food-place locations</span><span id="mapStatus" role="status" aria-live="polite">Search a city or use your location to load real places.</span></div>
           </div>
           <div class="map-copy">
             <span class="mini-kicker">YOUR NEXT GREAT MEAL</span>
             <h3>Plan Your<br> Culinary Route</h3>
-            <p>Discover restaurants along your route, explore nearby dining options, filter by budget, and find your favourite food destinations.</p>
+            <p>Search a city, select a restaurant, and view its location on the interactive map.</p>
             <a class="btn btn-primary" id="openMap" href="smart-route.html">Plan a Smart Route <span>→</span></a>
-            <p class="map-disclaimer">Restaurant pins and availability shown here use demonstration data.</p>
+            <p class="map-disclaimer">Restaurant locations come from OpenStreetMap. Missing details are not estimated or invented.</p>
           </div>
         </div>
       </div>
@@ -210,6 +192,9 @@
     </div>
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+  <script src="../js/dinemap-config.js" defer></script>
+  <script src="../js/dinemap-api.js" defer></script>
   <script src="../js/main.js" defer></script>
   <script src="../js/auth.js" defer></script>
 </body>

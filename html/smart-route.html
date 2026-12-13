@@ -4,15 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#174f3b">
-  <meta name="description" content="Travel through India’s food regions, discover signature dishes, and explore the stories behind local cuisines.">
-  <title>Explore India — DineMap</title>
+  <meta name="description" content="Calculate OSRM road routes between locations and find mapped food places near your destination.">
+  <title>Smart Route — DineMap</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="../css/explore-india.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="../css/smart-route.css">
 </head>
-<body class="page-explore-india">
+<body class="page-smart-route">
   <header class="site-header">
     <nav class="nav container" aria-label="Main navigation">
       <a class="brand" href="index.html" aria-label="DineMap home"><span class="brand-mark">◉</span><span>DineMap</span></a>
@@ -25,10 +26,8 @@
   </header>
   <main class="dm-page-main">
 
-    <section class="dm-page-hero"><div class="container"><p class="dm-kicker">ONE COUNTRY · MANY FOOD STORIES</p><h1 class="dm-title">Explore India,<br><em>one flavour at a time.</em></h1><p class="dm-lead">Choose a region to discover its signature dishes, food culture and sample dining ideas.</p>
-      <div class="india-controls"><label class="dm-field"><span>Search a state, region or dish</span><input id="indiaSearch" type="search" placeholder="Try Bengal, dosa, thali…"></label><label class="dm-field"><span>Food region</span><select id="indiaRegion"><option value="all">All regions</option><option>East India</option><option>North India</option><option>South India</option><option>West India</option><option>North-East India</option></select></label></div>
-    </div></section>
-    <section class="dm-section container"><div class="dm-section-head"><div><p class="dm-kicker">FLAVOURS OF THE SUBCONTINENT</p><h2>Explore by region</h2></div><span class="dm-count" id="indiaCount">—</span></div><div class="dm-region-grid" id="indiaResults"></div><div class="dm-empty" id="indiaEmpty" hidden><strong>No food journeys match your search</strong><p>Try another region or dish.</p></div><p class="dm-disclaimer">Regional descriptions and dish lists are introductory examples intended for discovery; recipes and food traditions vary widely within each region.</p></section>
+    <section class="dm-page-hero"><div class="container"><p class="dm-kicker">YOUR JOURNEY, WELL PLANNED</p><h1 class="dm-title">A smarter way<br><em>to find a table en route.</em></h1><p class="dm-lead">Enter two locations to calculate a road route and view mapped food places near your destination.</p></div></section>
+    <section class="dm-section container route-layout"><form class="route-form" id="routeForm"><p class="dm-kicker">PLAN YOUR ROUTE</p><h2>Where are you headed?</h2><label class="dm-field"><span>Starting point</span><input id="routeStart" type="text" placeholder="e.g. Park Street, Kolkata" required></label><label class="dm-field"><span>Destination</span><input id="routeEnd" type="text" placeholder="e.g. New Town, Kolkata" required></label><label class="dm-field"><span>Routing profile</span><select id="routePreference"><option value="driving">Driving · OSRM</option></select></label><label class="dm-field"><span>Food places near destination</span><select id="routeStops"><option value="2">Within 2 km</option><option value="5" selected>Within 5 km</option><option value="10">Within 10 km</option></select></label><button class="btn btn-primary" type="submit">Build my route <span>→</span></button><p class="route-note">OSRM road-network estimate only. It does not include live traffic and depends on the configured routing server.</p></form><div class="route-output"><div class="route-output-head"><div><p class="dm-kicker">YOUR DINING ITINERARY</p><h2 id="routeTitle">Your route preview</h2></div><span class="route-status" id="routeStatus">Ready to plan</span></div><div class="dm-map-section"><div class="dm-map-heading"><strong>Road route map</strong><span id="routeMapStatus" role="status" aria-live="polite">Choose two locations to display a route.</span></div><div id="routeMap" class="dinemap-live-map route-live-map" role="application" aria-label="Calculated road route map"></div></div><div class="route-timeline" id="routeTimeline"><div class="route-empty-state"><span>⌁</span><strong>Your food route starts here</strong><p>Enter a starting point and destination to calculate a real road route.</p></div></div><div class="route-footer" id="routeFooter" hidden><span id="routeCost"></span><button class="btn btn-secondary" type="button" id="routeReset">Reset route</button></div></div></section>
     
   </main>
   <footer class="footer"><div class="container"><div class="footer-grid">
@@ -98,8 +97,11 @@
     </div>
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+  <script src="../js/dinemap-config.js" defer></script>
+  <script src="../js/dinemap-api.js" defer></script>
   <script src="../js/main.js" defer></script>
   <script src="../js/auth.js" defer></script>
-  <script src="../js/explore-india.js" defer></script>
+  <script src="../js/smart-route.js" defer></script>
 </body>
 </html>

@@ -4,12 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#174f3b">
-  <meta name="description" content="Set a per-person budget and discover sample restaurants that fit your plan.">
+  <meta name="description" content="Set a target dining budget and explore real mapped food places in an Indian city.">
   <title>Budget Finder — DineMap</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <link rel="stylesheet" href="../css/budget-finder.css">
 </head>
 <body class="page-budget-finder">
@@ -25,8 +26,8 @@
   </header>
   <main class="dm-page-main">
 
-    <section class="dm-page-hero"><div class="container"><p class="dm-kicker">SPEND SMART · EAT WELL</p><h1 class="dm-title">Find your perfect<br><em>meal for the money.</em></h1><p class="dm-lead">Adjust your budget, group size and dining style to shape a shortlist.</p></div></section>
-    <section class="dm-section container budget-layout"><div class="budget-controls"><div class="budget-control-head"><p class="dm-kicker">YOUR DINING PLAN</p><h2>Set your budget</h2></div><label class="budget-range-label" for="budgetSlider"><span>Maximum per person</span><strong id="budgetValue">₹800</strong></label><input id="budgetSlider" type="range" min="200" max="1500" step="50" value="800"><div class="range-ends"><span>₹200</span><span>₹1,500+</span></div><label class="dm-field"><span>Number of people</span><select id="budgetPeople"><option value="1">1 person</option><option value="2" selected>2 people</option><option value="3">3 people</option><option value="4">4 people</option><option value="5">5 people</option><option value="6">6 people</option></select></label><label class="dm-field"><span>Dining preference</span><select id="budgetCuisine"><option value="all">Any cuisine</option><option>North Indian</option><option>South Indian</option><option>Bengali</option><option>Cafe</option><option>Italian</option></select></label><label class="budget-check"><input type="checkbox" id="budgetFineDining"><span>Include fine dining options</span></label><button class="btn btn-primary" id="budgetApply" type="button">Find my matches <span>→</span></button><p class="budget-note">Estimates are sample per-person costs, not verified menu prices.</p></div><div class="budget-results"><div class="dm-section-head"><div><p class="dm-kicker">MATCHED FOR YOUR PLAN</p><h2>Restaurants within budget</h2></div><span class="dm-count" id="budgetCount">—</span></div><div class="budget-summary" id="budgetSummary">Your shortlist will update as you adjust the filters.</div><div class="dm-card-grid" id="budgetResults"></div><div class="dm-empty" id="budgetEmpty" hidden><strong>No matches at this budget</strong><p>Try increasing your per-person budget or changing the cuisine.</p></div></div></section>
+    <section class="dm-page-hero"><div class="container"><p class="dm-kicker">SPEND SMART · EAT WELL</p><h1 class="dm-title">Find your perfect<br><em>meal for the money.</em></h1><p class="dm-lead">Set your target budget and discover real food places. Verified menu prices are shown only when a reliable source provides them.</p></div></section>
+    <section class="dm-section container budget-layout"><div class="budget-controls"><div class="budget-control-head"><p class="dm-kicker">YOUR DINING PLAN</p><h2>Set your budget</h2></div><label class="budget-range-label" for="budgetSlider"><span>Maximum per person</span><strong id="budgetValue">₹800</strong></label><input id="budgetSlider" type="range" min="200" max="1500" step="50" value="800"><div class="range-ends"><span>₹200</span><span>₹1,500+</span></div><form id="budgetSearchForm" class="budget-location-form"><label class="dm-field"><span>Search city or area</span><input id="budgetLocation" type="search" placeholder="e.g. Kolkata, West Bengal" required></label><button class="btn btn-secondary" id="budgetLocate" type="button">Use my location</button><button class="btn btn-primary" type="submit">Search places</button></form><p class="nearby-status" id="budgetStatus" role="status" aria-live="polite">Search a location to find live food-place listings.</p><label class="dm-field"><span>Number of people</span><select id="budgetPeople"><option value="1">1 person</option><option value="2" selected>2 people</option><option value="3">3 people</option><option value="4">4 people</option><option value="5">5 people</option><option value="6">6 people</option></select></label><label class="dm-field"><span>Dining preference</span><select id="budgetCuisine"><option value="all">Any cuisine</option><option>North Indian</option><option>South Indian</option><option>Bengali</option><option>Cafe</option><option>Italian</option></select></label><label class="budget-check"><input type="checkbox" id="budgetFineDining"><span>Include fine dining options</span></label><button class="btn btn-primary" id="budgetApply" type="button">Refresh food places <span>→</span></button><p class="budget-note">Budget is your target, not a verified price filter. OpenStreetMap does not provide consistent meal prices.</p></div><div class="budget-results"><div class="dm-section-head"><div><p class="dm-kicker">LIVE LOCAL LISTINGS</p><h2>Food places to check</h2></div><span class="dm-count" id="budgetCount">—</span></div><div class="budget-summary" id="budgetSummary">Search a location to see real food places. Meal prices may not be available.</div><div class="dm-map-section"><div class="dm-map-heading"><strong>Food-place map</strong><span id="budgetMapStatus" role="status" aria-live="polite">No location selected.</span></div><div id="budgetMap" class="dinemap-live-map" role="application" aria-label="Map of food places for budget discovery"></div></div><div class="dm-card-grid" id="budgetResults"></div><div class="dm-empty" id="budgetEmpty" hidden><strong>No mapped food places match these filters</strong><p>Try another location or cuisine. Price availability cannot be confirmed by this data source.</p></div></div></section>
     
   </main>
   <footer class="footer"><div class="container"><div class="footer-grid">
@@ -96,6 +97,9 @@
     </div>
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+  <script src="../js/dinemap-config.js" defer></script>
+  <script src="../js/dinemap-api.js" defer></script>
   <script src="../js/main.js" defer></script>
   <script src="../js/auth.js" defer></script>
   <script src="../js/budget-finder.js" defer></script>

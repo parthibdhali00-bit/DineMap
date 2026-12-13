@@ -79,3 +79,35 @@ body.dm-auth-open{overflow:hidden}
 @media(max-width:760px){.dm-auth-dialog{width:min(560px,calc(100% - 24px));max-height:calc(100dvh - 24px);border-radius:19px}.dm-auth-shell{grid-template-columns:1fr;min-height:0}.dm-auth-aside{min-height:170px;padding:22px 25px 20px}.dm-auth-brand{font-size:18px}.dm-auth-brand-mark{width:30px;height:30px;font-size:20px}.dm-auth-aside-copy{margin:18px 0 3px}.dm-auth-eyebrow{font-size:8px}.dm-auth-aside-copy h2{font-size:27px;margin:8px 0 5px}.dm-auth-aside-copy p{max-width:390px;font-size:10px;line-height:1.5}.dm-auth-aside-foot{display:none}.dm-auth-orbit-one{width:210px;height:210px;right:-110px;top:40px}.dm-auth-orbit-two{width:120px;height:120px;bottom:-80px}.dm-auth-panel{padding:26px 28px 22px}.dm-auth-panel-heading{margin-bottom:15px}.dm-auth-panel-heading h2{font-size:24px}.dm-auth-form{gap:10px}.dm-auth-field input{height:43px}.dm-auth-demo-note{margin-top:12px}}
 @media(max-width:440px){.dm-auth-dialog{width:calc(100% - 16px);max-height:calc(100dvh - 16px);border-radius:16px}.dm-auth-aside{min-height:145px;padding:18px 20px 15px}.dm-auth-aside-copy{margin-top:12px}.dm-auth-aside-copy h2{font-size:23px}.dm-auth-aside-copy p{max-width:270px;font-size:9px}.dm-auth-panel{padding:21px 20px 19px}.dm-auth-panel-heading h2{font-size:22px}.dm-auth-panel-heading p{font-size:11px}.dm-auth-divider{margin:12px 0}.dm-auth-field input{height:42px}.dm-auth-submit,.dm-auth-google{min-height:45px}}
 @media(prefers-reduced-motion:reduce){.dm-auth-dialog[open]{animation:none}.dm-auth-dialog *{transition:none!important}}
+
+/* Live OpenStreetMap / Leaflet integration: additions use the existing DineMap palette. */
+.dinemap-live-map{width:100%;height:330px;min-height:260px;border:1px solid #e2e9e1;border-radius:11px;overflow:hidden;background:#edf3eb;z-index:1}
+.map-canvas{isolation:isolate}
+.map-canvas.leaflet-container{font:12px "DM Sans",sans-serif}
+.dm-map-section{margin:16px 0 22px;padding:13px;background:#fbfcfa;border:1px solid #e7ece6;border-radius:12px}
+.dm-map-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px;color:#405447;font-size:11px}
+.dm-map-heading strong{font:800 12px Manrope,sans-serif;color:#26382c}
+.dm-map-heading span{color:#849086;font-size:9px;line-height:1.5;text-align:right}
+.dm-detail-links{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:10px;line-height:1.6}
+.dm-detail-links a{color:var(--green2);font-weight:700;text-decoration:none}
+.dm-detail-links span{color:var(--muted)}
+.card-image-placeholder{width:100%;height:100%;display:grid;place-items:center;background:#edf3eb;color:#52785c;font-size:12px;font-weight:700}
+.dm-card[aria-busy="true"],.restaurant-grid[aria-busy="true"],.route-timeline[aria-busy="true"]{opacity:.65;pointer-events:none}
+.budget-location-form{display:grid;gap:9px}
+.budget-location-form .dm-field{min-width:0}
+.budget-location-form .btn{width:100%}
+.india-image-placeholder{display:flex;align-items:flex-end;justify-content:flex-start;padding:14px;background:linear-gradient(135deg,#e9f1e7,#dce9dc);color:#52785c;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.india-search-city{border:0;background:none;padding:0;color:var(--green2);font:700 10px "DM Sans",sans-serif;cursor:pointer}
+.route-live-map{height:300px}
+.route-nearby-places{margin-top:22px;padding-top:15px;border-top:1px solid #e9eee8}
+.route-nearby-places h3{font:800 16px Manrope,sans-serif;margin:0 0 12px;color:#26382c}
+.dm-disclaimer{line-height:1.6}
+.leaflet-popup-content{margin:9px 12px;line-height:1.5}
+.leaflet-popup-content strong{display:block;color:#26382c}
+.leaflet-popup-content div{color:#718075;font-size:11px;margin-top:3px}
+@media(max-width:700px){.dinemap-live-map{height:290px}.dm-map-section{padding:9px}.dm-map-heading{align-items:flex-start;flex-direction:column;gap:4px}.dm-map-heading span{text-align:left}}
+
+.restaurant-card.is-map-selected{border-color:#82a98a;box-shadow:0 0 0 2px #dcebdd,0 4px 14px rgba(31,55,40,.08)}
+
+/* Opening-hours availability is not inferred from a mapped listing. */
+.availability-dot{background:#98a49a}

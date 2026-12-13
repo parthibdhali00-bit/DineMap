@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" role="img" aria-label="Restaurant photo unavailable">
+  <rect width="900" height="500" fill="#edf3eb"/>
+  <circle cx="450" cy="245" r="132" fill="#dce9dc"/>
+  <circle cx="450" cy="245" r="94" fill="#fff" stroke="#b8cdbb" stroke-width="9"/>
+  <circle cx="450" cy="245" r="57" fill="#e7efe5" stroke="#d1dfd0" stroke-width="7"/>
+  <path d="M260 165v170M235 165v62m25-62v62m25-62v62m-25 108v-108m384-62v170m0-170c-33 26-42 61-42 97h42" fill="none" stroke="#52785c" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="450" y="430" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" fill="#52785c">Photo not listed by source</text>
+</svg>

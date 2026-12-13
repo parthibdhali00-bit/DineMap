@@ -4,12 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#174f3b">
-  <meta name="description" content="Browse curated places, search by dish or cuisine, and open a restaurant to explore its sample menu.">
+  <meta name="description" content="Search mapped food places by city, cuisine or keyword; open source-listed details and available links.">
   <title>Explore — DineMap</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <link rel="stylesheet" href="../css/explore.css">
 </head>
 <body class="page-explore">
@@ -25,10 +26,10 @@
   </header>
   <main class="dm-page-main">
 
-    <section class="dm-page-hero"><div class="container"><p class="dm-kicker">DISCOVER YOUR NEXT FAVOURITE</p><h1 class="dm-title">Explore restaurants<br><em>worth the visit.</em></h1><p class="dm-lead">Search the DineMap sample collection by restaurant, dish, neighbourhood or cuisine.</p>
-      <form class="dm-toolbar explore-toolbar" id="exploreForm"><label class="dm-field"><span>Search</span><input id="exploreSearch" type="search" placeholder="Try biryani, cafe, Park Street…"></label><label class="dm-field"><span>Cuisine</span><select id="exploreCuisine"><option value="all">All cuisines</option><option>North Indian</option><option>South Indian</option><option>Bengali</option><option>Cafe</option><option>Italian</option><option>Fine Dining</option><option>Budget Friendly</option><option>Rooftop</option></select></label><label class="dm-field"><span>Sort by</span><select id="exploreSort"><option value="recommended">Recommended</option><option value="rating">Highest rated</option><option value="cost-low">Price: low to high</option><option value="cost-high">Price: high to low</option></select></label><button class="btn btn-primary" type="submit">Find places <span>→</span></button></form>
+    <section class="dm-page-hero"><div class="container"><p class="dm-kicker">DISCOVER YOUR NEXT FAVOURITE</p><h1 class="dm-title">Explore restaurants<br><em>worth the visit.</em></h1><p class="dm-lead">Search real OpenStreetMap food-place listings by name, cuisine, category and Indian location.</p>
+      <form class="dm-toolbar explore-toolbar" id="exploreForm"><label class="dm-field"><span>Search</span><input id="exploreSearch" type="search" placeholder="Try biryani, cafe, Park Street…"></label><label class="dm-field"><span>Area or city</span><input id="exploreLocation" type="search" placeholder="e.g. Kolkata, West Bengal" required></label><label class="dm-field"><span>Cuisine</span><select id="exploreCuisine"><option value="all">All cuisines</option><option>North Indian</option><option>South Indian</option><option>Bengali</option><option>Cafe</option><option>Italian</option><option>Fine Dining</option><option>Rooftop</option></select></label><label class="dm-field"><span>Sort by</span><select id="exploreSort"><option value="recommended">Default order</option><option value="distance">Nearest first</option></select></label><button class="btn btn-primary" type="submit">Find places <span>→</span></button></form>
     </div></section>
-    <section class="dm-section container"><div class="dm-section-head"><div><p class="dm-kicker">THE DINE MAP COLLECTION</p><h2>Curated for curious food lovers</h2></div><span class="dm-count" id="exploreCount">6 sample places</span></div><div class="dm-card-grid" id="exploreResults"></div><div class="dm-empty" id="exploreEmpty" hidden><strong>No matches found</strong><p>Try a different dish, cuisine or search term.</p><button class="btn btn-primary" id="exploreReset" type="button">Reset filters</button></div><p class="dm-disclaimer">Restaurant details, ratings, menus and prices are sample demonstration data, not live listings.</p></section>
+    <section class="dm-section container"><div class="dm-section-head"><div><p class="dm-kicker">LIVE OPENSTREETMAP RESULTS</p><h2>Food places around your search</h2></div><span class="dm-count" id="exploreCount">Search to load places</span></div><div class="dm-map-section"><div class="dm-map-heading"><strong>Restaurant map</strong><span id="exploreStatus" role="status" aria-live="polite">Submit a location to load nearby places.</span></div><div id="exploreMap" class="dinemap-live-map" role="application" aria-label="Map of restaurant search results"></div></div><div class="dm-card-grid" id="exploreResults"></div><div class="dm-empty" id="exploreEmpty" hidden><strong>No matching places found</strong><p>Try another city, a broader search term or a different cuisine.</p><button class="btn btn-primary" id="exploreReset" type="button">Reset filters</button></div><p class="dm-disclaimer">Listings are based on OpenStreetMap contributions. Ratings and meal prices are not supplied by this source; menu and contact information appear only when mapped.</p></section>
     
   </main>
   <footer class="footer"><div class="container"><div class="footer-grid">
@@ -98,6 +99,9 @@
     </div>
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+  <script src="../js/dinemap-config.js" defer></script>
+  <script src="../js/dinemap-api.js" defer></script>
   <script src="../js/main.js" defer></script>
   <script src="../js/auth.js" defer></script>
   <script src="../js/explore.js" defer></script>

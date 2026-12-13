@@ -4,15 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#174f3b">
-  <meta name="description" content="Describe what you feel like eating and explore sample recommendations based on your preferences.">
-  <title>AI Assistant — DineMap</title>
+  <meta name="description" content="Travel through India’s food regions, discover signature dishes, and explore the stories behind local cuisines.">
+  <title>Explore India — DineMap</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="../css/ai-assistant.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="../css/explore-india.css">
 </head>
-<body class="page-ai-assistant">
+<body class="page-explore-india">
   <header class="site-header">
     <nav class="nav container" aria-label="Main navigation">
       <a class="brand" href="index.html" aria-label="DineMap home"><span class="brand-mark">◉</span><span>DineMap</span></a>
@@ -25,8 +26,11 @@
   </header>
   <main class="dm-page-main">
 
-    <section class="dm-page-hero"><div class="container"><p class="dm-kicker">A LITTLE HELP WITH WHAT TO EAT</p><h1 class="dm-title">Tell us what you’re<br><em>craving today.</em></h1><p class="dm-lead">Ask for a dish, mood, cuisine or budget and get suggestions from the DineMap demo collection.</p></div></section>
-    <section class="dm-section container assistant-layout"><div class="assistant-intro"><div class="assistant-orb">✧</div><p class="dm-kicker">DINEBOT · DEMO MODE</p><h2>Let’s find something delicious.</h2><p>Try a prompt below, or tell DineBot what you’re in the mood for. It uses the sample DineMap restaurant collection to make simple rule-based suggestions.</p><div class="assistant-prompt-list"><button type="button" class="assistant-prompt" data-prompt="I want a budget-friendly dinner under ₹400.">₹ Budget-friendly dinner</button><button type="button" class="assistant-prompt" data-prompt="Suggest a Bengali or seafood dish.">🐟 Bengali and seafood</button><button type="button" class="assistant-prompt" data-prompt="Find me a cosy cafe for coffee and dessert.">☕ Coffee and dessert</button><button type="button" class="assistant-prompt" data-prompt="I want somewhere special for fine dining.">✦ A special occasion</button></div></div><div class="assistant-chat"><div class="chat-header"><span class="chat-avatar">✧</span><div><strong>DineBot</strong><small><i></i> Sample recommendation mode</small></div><button id="clearChat" type="button" class="chat-clear">Clear chat</button></div><div class="chat-messages" id="chatMessages" aria-live="polite"><div class="chat-message bot-message"><span class="message-avatar">✧</span><div class="message-bubble"><p>Hi! I can help you explore the sample restaurants in DineMap. Tell me what you’re craving, your budget or the kind of place you’d like.</p></div></div></div><form class="chat-form" id="chatForm"><label class="sr-only" for="chatInput">Your food question</label><input id="chatInput" type="text" placeholder="Ask for a dish, cuisine, mood or budget…" autocomplete="off" required><button type="submit" aria-label="Send message">↑</button></form><p class="chat-disclaimer">Demo assistant only: responses are generated from local sample data. No external AI model or live restaurant database is connected.</p></div></section>
+    <section class="dm-page-hero"><div class="container"><p class="dm-kicker">ONE COUNTRY · MANY FOOD STORIES</p><h1 class="dm-title">Explore India,<br><em>one flavour at a time.</em></h1><p class="dm-lead">Explore regional food traditions, then search real mapped restaurants in Indian cities.</p>
+      <div class="india-controls"><label class="dm-field"><span>Search a state, region or dish</span><input id="indiaSearch" type="search" placeholder="Try Bengal, dosa, thali…"></label><label class="dm-field"><span>Food region</span><select id="indiaRegion"><option value="all">All regions</option><option>East India</option><option>North India</option><option>South India</option><option>West India</option><option>North-East India</option></select></label></div>
+    </div></section>
+    <section class="dm-section container"><div class="dm-section-head"><div><p class="dm-kicker">FLAVOURS OF THE SUBCONTINENT</p><h2>Explore by region</h2></div><span class="dm-count" id="indiaCount">—</span></div><div class="dm-region-grid" id="indiaResults"></div><div class="dm-empty" id="indiaEmpty" hidden><strong>No food journeys match your search</strong><p>Try another region or dish.</p></div><p class="dm-disclaimer">Regional descriptions and dish lists are introductory examples intended for discovery; recipes and food traditions vary widely within each region.</p></section>
+    <section class="dm-section container" id="indiaDiscoveries"><div class="dm-section-head"><div><p class="dm-kicker">LIVE CITY DISCOVERY</p><h2>Find restaurants across India</h2></div><span class="dm-count" id="indiaRestaurantCount">Search a city</span></div><form id="indiaRestaurantForm" class="dm-toolbar"><label class="dm-field"><span>Indian city or location</span><input id="indiaCity" type="search" placeholder="e.g. Jaipur, Rajasthan" required></label><button class="btn btn-primary" type="submit">Find food places <span>→</span></button></form><p class="nearby-status" id="indiaRestaurantStatus" role="status" aria-live="polite">Search any Indian city to query mapped food establishments.</p><div class="dm-map-section"><div class="dm-map-heading"><strong>India city restaurant map</strong><span id="indiaMapStatus" role="status" aria-live="polite">Choose a city to load results.</span></div><div id="indiaMap" class="dinemap-live-map" role="application" aria-label="Map of city food-place search"></div></div><div class="dm-card-grid" id="indiaRestaurantResults"></div></section>
     
   </main>
   <footer class="footer"><div class="container"><div class="footer-grid">
@@ -96,8 +100,11 @@
     </div>
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+  <script src="../js/dinemap-config.js" defer></script>
+  <script src="../js/dinemap-api.js" defer></script>
   <script src="../js/main.js" defer></script>
   <script src="../js/auth.js" defer></script>
-  <script src="../js/ai-assistant.js" defer></script>
+  <script src="../js/explore-india.js" defer></script>
 </body>
 </html>

@@ -4,15 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#174f3b">
-  <meta name="description" content="Build a sample dining route around your start point, destination and food preferences.">
-  <title>Smart Route — DineMap</title>
+  <meta name="description" content="Explore editorial destination ideas and open a route preview between selected cities.">
+  <title>Far Nearby — DineMap</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="../css/smart-route.css">
+  <link rel="stylesheet" href="../css/far-nearby.css">
 </head>
-<body class="page-smart-route">
+<body class="page-far-nearby">
   <header class="site-header">
     <nav class="nav container" aria-label="Main navigation">
       <a class="brand" href="index.html" aria-label="DineMap home"><span class="brand-mark">◉</span><span>DineMap</span></a>
@@ -25,8 +25,10 @@
   </header>
   <main class="dm-page-main">
 
-    <section class="dm-page-hero"><div class="container"><p class="dm-kicker">YOUR JOURNEY, WELL PLANNED</p><h1 class="dm-title">A smarter way<br><em>to find a table en route.</em></h1><p class="dm-lead">Choose where you’re going and what matters most. DineMap will arrange a sample set of dining stops.</p></div></section>
-    <section class="dm-section container route-layout"><form class="route-form" id="routeForm"><p class="dm-kicker">PLAN YOUR ROUTE</p><h2>Where are you headed?</h2><label class="dm-field"><span>Starting point</span><input id="routeStart" type="text" value="Park Street, Kolkata" required></label><label class="dm-field"><span>Destination</span><input id="routeEnd" type="text" value="New Town, Kolkata" required></label><label class="dm-field"><span>What should we prioritise?</span><select id="routePreference"><option value="balanced">Balanced mix</option><option value="budget">Budget friendly</option><option value="top-rated">Highest rated</option><option value="cafe">Cafés and light bites</option></select></label><label class="dm-field"><span>Maximum dining stops</span><select id="routeStops"><option value="2">2 stops</option><option value="3" selected>3 stops</option><option value="4">4 stops</option></select></label><button class="btn btn-primary" type="submit">Build my route <span>→</span></button><p class="route-note">This is a sample itinerary, not turn-by-turn navigation. No live traffic, road routing or venue availability is connected.</p></form><div class="route-output"><div class="route-output-head"><div><p class="dm-kicker">YOUR DINING ITINERARY</p><h2 id="routeTitle">Your route preview</h2></div><span class="route-status" id="routeStatus">Ready to plan</span></div><div class="route-timeline" id="routeTimeline"><div class="route-empty-state"><span>⌁</span><strong>Your food route starts here</strong><p>Enter your journey details and build a route to see suggested stops.</p></div></div><div class="route-footer" id="routeFooter" hidden><span id="routeCost"></span><button class="btn btn-secondary" type="button" id="routeReset">Reset route</button></div></div></section>
+    <section class="dm-page-hero"><div class="container"><p class="dm-kicker">GO A LITTLE FURTHER</p><h1 class="dm-title">Worth the journey.<br><em>Made for food explorers.</em></h1><p class="dm-lead">Explore destination dining ideas across eastern India and plan your next food-filled escape.</p>
+      <div class="far-filter-panel"><label class="dm-field"><span>Search destination or dish</span><input type="search" id="farSearch" placeholder="Darjeeling, seafood, sweets…"></label><label class="dm-field"><span>Destination</span><select id="farCity"><option value="all">All destinations</option><option>Kolkata</option><option>Darjeeling</option><option>Digha</option><option>Siliguri</option><option>Puri</option><option>Varanasi</option><option>Jaipur</option></select></label><label class="dm-field"><span>Experience</span><select id="farType"><option value="all">All experiences</option><option>Street Food</option><option>Local Classics</option><option>Café & Bakery</option><option>Seafood</option><option>Fine Dining</option></select></label></div>
+    </div></section>
+    <section class="dm-section container"><div class="dm-section-head"><div><p class="dm-kicker">DESTINATION DINING</p><h2>Take the scenic route to something delicious</h2></div><span class="dm-count" id="farCount">—</span></div><div class="dm-destination-grid" id="farResults"></div><div class="dm-empty" id="farEmpty" hidden><strong>No destinations match those filters</strong><p>Try another city or dining experience.</p></div><p class="dm-disclaimer">Destination ideas are illustrative editorial demo content. Confirm venues, opening hours and travel details independently before visiting.</p></section>
     
   </main>
   <footer class="footer"><div class="container"><div class="footer-grid">
@@ -96,8 +98,10 @@
     </div>
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../js/dinemap-config.js" defer></script>
+  <script src="../js/dinemap-api.js" defer></script>
   <script src="../js/main.js" defer></script>
   <script src="../js/auth.js" defer></script>
-  <script src="../js/smart-route.js" defer></script>
+  <script src="../js/far-nearby.js" defer></script>
 </body>
 </html>

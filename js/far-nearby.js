@@ -24,7 +24,7 @@
       const haystack = [place.city, place.state, place.type, place.title, place.dish, place.region].join(' ').toLowerCase();
       return cityMatch && typeMatch && (!term || haystack.includes(term));
     });
-    grid.innerHTML = matches.map(place => `<article class="destination-card"><div class="destination-image"><img src="${place.image}" alt="${place.city} destination" loading="lazy"><span>${place.distance}</span></div><div class="destination-body"><p class="dm-kicker">${place.state} · ${place.type}</p><h3>${place.title}</h3><p>${place.dish}</p><small>${place.region}</small><a class="dm-text-link" href="smart-route.html?start=${encodeURIComponent(place.from)}&destination=${encodeURIComponent(place.city)}">Plan a food route <span>→</span></a></div></article>`).join('');
+    grid.innerHTML = matches.map(place => `<article class="destination-card"><div class="destination-image"><img src="${place.image}" alt="${place.city} destination" loading="lazy"><span>${place.distance}</span></div><div class="destination-body"><p class="dm-kicker">${place.state} · ${place.type}</p><h3>${place.title}</h3><p>${place.dish}</p><small>${place.region}</small><div class="destination-actions"><a class="dm-text-link" href="explore.html?location=${encodeURIComponent(`${place.city}, ${place.state}`)}">Explore mapped food places <span>→</span></a><a class="dm-text-link" href="smart-route.html?start=${encodeURIComponent(place.from)}&destination=${encodeURIComponent(place.city)}">Plan a food route <span>→</span></a></div></div></article>`).join('');
     count.textContent = `${matches.length} ${matches.length === 1 ? 'destination' : 'destinations'}`;
     empty.hidden = matches.length > 0;
     grid.hidden = matches.length === 0;
